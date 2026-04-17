@@ -40,8 +40,36 @@ function playPokerSquares() {
       myDeck.shuffle();
       var myStarterCard = new pokerCard();
       myStarterCard = myDeck.cards.shift();
-   }
-
+      newCard.src = myStarterCard.cardImage();
+      for (var i = 0; i < cardImages.length; i++) {
+         cardImages[i].onclick = function (e) {
+            e.target.src = myStarterCard.cardImage();
+            var rowNum = e.target.id.charAt(1);
+            var colNum = e.target.id.charAt(2);
+            squareGame.cardGrid[rowNum].insertCard(myStarterCard, colNum);
+            e.target.onclick = null;
+            if (myDeck.cards.length > 27) {
+               myStarterCard = myDeck.cards.shift();
+               newCard.src = myStarterCard.cardImage();
+            } else {
+               newCard.src = "../img/ag_cardback3.png";
+               for (var i = 0; i < 5; i++) {
+                  var rowTotal = squareGame.calcRowPoints(i);
+                  squareGame.gameTotal += rowTotal;
+                  rowSumCells[i].textContent = rowTotal;
+               }
+               for (var i = 0; i < 5; i++) {
+                  var colTotal = squareGame.calcColumnPoints(i);
+                  squareGame.gameTotal += colTotal;
+                  colSumCells[i].textContent = colTotal;
+               }
+               gameScore.value = squareGame.gameTotal;
+               gameResult.textContent = squareGame.gameResult();
+            }
+         };
+      }
+   };
+   
 }
                                
 
